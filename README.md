@@ -8,6 +8,23 @@ An AI-powered customer support chatbot built with Next.js. Supports both **OpenA
 ![Gemini](https://img.shields.io/badge/Gemini_2.0-Flash-4285F4?logo=google)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
+## Screenshots
+
+### Welcome Screen
+| Light Mode | Dark Mode |
+|:---:|:---:|
+| ![Welcome Light](public/screenshots/welcome-light.png) | ![Welcome Dark](public/screenshots/welcome-dark.png) |
+
+### Chat Conversation
+| Light Mode | Dark Mode |
+|:---:|:---:|
+| ![Chat Light](public/screenshots/chat-light.png) | ![Chat Dark](public/screenshots/chat-dark.png) |
+
+### Mobile View
+<p align="center">
+  <img src="public/screenshots/mobile-dark.png" alt="Mobile Dark" width="300" />
+</p>
+
 ## Features
 
 - **Dual AI Provider** - Choose between OpenAI (GPT-4o-mini) or Google Gemini (2.0 Flash). Auto-detects based on environment variables
@@ -51,13 +68,15 @@ User Query --> RAG Pipeline --> Gemini API --> Streaming Response
 ### Prerequisites
 
 - Node.js 18+
-- A Google Gemini API key ([get one free](https://aistudio.google.com/apikey))
+- **One** of the following API keys:
+  - OpenAI API key ([get one here](https://platform.openai.com/api-keys)) — uses GPT-4o-mini + text-embedding-3-small
+  - Google Gemini API key ([get one free](https://aistudio.google.com/apikey)) — uses Gemini 2.0 Flash + text-embedding-004
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/ai-chatbot-customer-support.git
+git clone https://github.com/sivabhavani-max/ai-chatbot-customer-support.git
 cd ai-chatbot-customer-support
 
 # Install dependencies
@@ -65,7 +84,7 @@ npm install
 
 # Set up environment variables
 cp .env.example .env.local
-# Edit .env.local and add your GEMINI_API_KEY
+# Edit .env.local and add your OPENAI_API_KEY or GEMINI_API_KEY (or both)
 
 # Start development server
 npm run dev
@@ -142,7 +161,8 @@ src/
 │   ├── api/
 │   │   ├── chat/route.ts        # Streaming SSE chat endpoint
 │   │   ├── upload/route.ts      # Document upload + processing
-│   │   └── documents/route.ts   # Document deletion
+│   │   ├── documents/route.ts   # Document deletion
+│   │   └── provider/route.ts    # AI provider detection
 │   ├── layout.tsx               # Root layout
 │   ├── page.tsx                 # Main page
 │   └── globals.css              # Tailwind + custom styles
@@ -155,7 +175,7 @@ src/
 │   ├── use-chat.ts              # Chat state + SSE streaming
 │   └── use-documents.ts         # Document upload state
 ├── lib/
-│   ├── gemini.ts                # Gemini client + constants
+│   ├── ai-provider.ts           # Unified AI provider (OpenAI / Gemini)
 │   ├── document-processor.ts    # Parse PDF/DOCX/CSV/TXT
 │   ├── vector-store.ts          # In-memory embeddings + search
 │   ├── image-store.ts           # Image storage for multimodal
@@ -170,7 +190,7 @@ src/
 
 1. Push to GitHub
 2. Import project on [Vercel](https://vercel.com)
-3. Add `GEMINI_API_KEY` to environment variables
+3. Add `OPENAI_API_KEY` or `GEMINI_API_KEY` (or both) to environment variables
 4. Deploy
 
 ## Limitations
