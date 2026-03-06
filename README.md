@@ -1,36 +1,183 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Customer Support Chatbot
+
+An AI-powered customer support chatbot built with Next.js. Supports both **OpenAI** and **Google Gemini** as AI providers. Features document upload with RAG-based Q&A, real-time web search (Gemini), and streaming responses.
+
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-412991?logo=openai)
+![Gemini](https://img.shields.io/badge/Gemini_2.0-Flash-4285F4?logo=google)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+## Features
+
+- **Dual AI Provider** - Choose between OpenAI (GPT-4o-mini) or Google Gemini (2.0 Flash). Auto-detects based on environment variables
+- **AI Chat** - Conversational customer support with streaming responses
+- **Document Upload & Q&A** - Upload PDF, DOCX, CSV, TXT, and images. Ask questions about your documents using RAG (Retrieval Augmented Generation)
+- **Web Search** - Toggle real-time web search powered by Google Search grounding (Gemini only)
+- **Image Analysis** - Upload images and ask questions about them using multimodal vision
+- **Dark Mode** - Toggle between light and dark themes
+- **Responsive Design** - Works on desktop and mobile with a collapsible sidebar
+- **Markdown Rendering** - AI responses rendered with full markdown support (code blocks, tables, lists)
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| [Next.js 16](https://nextjs.org/) | Full-stack React framework (App Router) |
+| [TypeScript](https://www.typescriptlang.org/) | Type safety |
+| [Tailwind CSS v4](https://tailwindcss.com/) | Utility-first styling |
+| [shadcn/ui](https://ui.shadcn.com/) | UI component library |
+| [Google Gemini](https://ai.google.dev/) | AI chat, embeddings, and vision |
+| [Lucide React](https://lucide.dev/) | Icons |
+
+## Architecture
+
+```
+User Query --> RAG Pipeline --> Gemini API --> Streaming Response
+                  |
+    Document Upload --> Parse --> Chunk --> Embed --> Vector Store
+                                                        |
+                            Query Embed --> Cosine Similarity --> Top-K Context
+```
+
+**RAG Pipeline**: Documents are parsed (pdf-parse, mammoth, papaparse), split into overlapping chunks (1000 chars, 200 overlap), embedded using `text-embedding-004`, and stored in an in-memory vector store. At query time, relevant chunks are retrieved via cosine similarity and injected into the Gemini prompt.
+
+**Web Search**: Uses Gemini's built-in Google Search grounding. When enabled, the model can autonomously search the web and cite sources.
+
+**Streaming**: Server-Sent Events (SSE) deliver tokens in real-time from the Gemini API to the browser.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- A Google Gemini API key ([get one free](https://aistudio.google.com/apikey))
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/ai-chatbot-customer-support.git
+cd ai-chatbot-customer-support
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env.local
+# Edit .env.local and add your GEMINI_API_KEY
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## API Reference
 
-To learn more about Next.js, take a look at the following resources:
+### `POST /api/chat`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Streaming chat endpoint.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Request Body:**
+```json
+{
+  "messages": [
+    { "role": "user", "content": "How can I return a product?" }
+  ],
+  "enableWebSearch": false
+}
+```
 
-## Deploy on Vercel
+**Response:** Server-Sent Events stream
+```
+data: {"text":"You can return..."}
+data: {"sources":[{"uri":"https://...","title":"..."}]}
+data: [DONE]
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### `POST /api/upload`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Document upload endpoint.
+
+**Request:** `multipart/form-data` with `file` field
+
+**Supported types:** PDF, DOCX, CSV, TXT, PNG, JPG, WebP, GIF (max 10MB)
+
+**Response:**
+```json
+{
+  "success": true,
+  "document": {
+    "id": "uuid",
+    "name": "document.pdf",
+    "type": "pdf",
+    "size": 12345,
+    "chunkCount": 8
+  }
+}
+```
+
+### `DELETE /api/documents`
+
+Remove a document from the vector store.
+
+**Request Body:**
+```json
+{ "documentId": "uuid" }
+```
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/
+│   │   ├── chat/route.ts        # Streaming SSE chat endpoint
+│   │   ├── upload/route.ts      # Document upload + processing
+│   │   └── documents/route.ts   # Document deletion
+│   ├── layout.tsx               # Root layout
+│   ├── page.tsx                 # Main page
+│   └── globals.css              # Tailwind + custom styles
+├── components/
+│   ├── chat/                    # Chat UI components
+│   ├── sidebar/                 # Sidebar + document list
+│   ├── upload/                  # File upload zone
+│   └── ui/                      # shadcn/ui primitives
+├── hooks/
+│   ├── use-chat.ts              # Chat state + SSE streaming
+│   └── use-documents.ts         # Document upload state
+├── lib/
+│   ├── gemini.ts                # Gemini client + constants
+│   ├── document-processor.ts    # Parse PDF/DOCX/CSV/TXT
+│   ├── vector-store.ts          # In-memory embeddings + search
+│   ├── image-store.ts           # Image storage for multimodal
+│   └── utils.ts                 # Utilities
+└── types/
+    └── index.ts                 # TypeScript interfaces
+```
+
+## Deployment
+
+### Vercel (Recommended)
+
+1. Push to GitHub
+2. Import project on [Vercel](https://vercel.com)
+3. Add `GEMINI_API_KEY` to environment variables
+4. Deploy
+
+## Limitations
+
+- The vector store is in-memory and resets on server restart. For production, use a persistent vector database (Pinecone, pgvector, etc.)
+- Large documents with many chunks may hit Gemini API rate limits
+
+## License
+
+MIT

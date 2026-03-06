@@ -1,0 +1,172 @@
+========================================
+  ACME STORE — Customer Support FAQ
+========================================
+
+Last updated: March 2026
+
+────────────────────────────────────────
+1. RETURNS & EXCHANGES
+────────────────────────────────────────
+
+Q: How can I return a product?
+A: You can return most items within 30 days of delivery for a full refund. Here is the step-by-step process:
+
+  1. Log in to your ACME Store account at acmestore.com/orders.
+  2. Find the order containing the item you want to return.
+  3. Click "Request Return" next to the item.
+  4. Select a reason for the return (defective, wrong item, changed mind, etc.).
+  5. Choose your preferred return method:
+     - Free drop-off at any ACME Store location
+     - Prepaid shipping label (emailed within 1 hour)
+     - Scheduled home pickup ($5.99 fee)
+  6. Pack the item in its original packaging if possible.
+  7. Attach the return label and drop off or schedule pickup.
+
+Important notes:
+- Items must be in unused, resalable condition with all tags attached.
+- Electronics must include all original accessories and packaging.
+- Perishable goods, personalized items, and gift cards are non-returnable.
+- Sale items marked "Final Sale" cannot be returned.
+- Returns without a receipt may be eligible for store credit at the current selling price.
+
+For exchanges, follow the same process and select "Exchange" instead of "Return." You can exchange for a different size, color, or similar item of equal or lesser value. If the exchange item costs more, you will be charged the difference.
+
+────────────────────────────────────────
+2. SHIPPING & DELIVERY
+────────────────────────────────────────
+
+Q: What are your shipping options?
+A: We offer several shipping methods to meet your needs:
+
+  Standard Shipping (5-7 business days):
+  - FREE on orders over $50
+  - $4.99 for orders under $50
+
+  Express Shipping (2-3 business days):
+  - $9.99 for all orders
+  - FREE for ACME Premium members
+
+  Next-Day Shipping (1 business day):
+  - $14.99 for all orders
+  - $9.99 for ACME Premium members
+  - Order by 2:00 PM EST for next-day delivery
+
+  Same-Day Delivery (select metro areas):
+  - $19.99 or FREE for ACME Premium members on orders over $75
+  - Available in: New York, Los Angeles, Chicago, Houston, San Francisco
+  - Order by 11:00 AM local time
+
+  International Shipping:
+  - Available to 50+ countries
+  - Rates calculated at checkout based on weight and destination
+  - Delivery in 7-21 business days
+  - Customer is responsible for customs duties and import taxes
+
+ACME Premium Membership ($49/year):
+  - Free express shipping on all orders
+  - Discounted next-day and same-day shipping
+  - Early access to sales and new products
+  - Priority customer support
+
+Shipping restrictions: Oversized items, hazardous materials, and certain electronics may have additional shipping surcharges or restrictions.
+
+────────────────────────────────────────
+3. REFUND POLICY
+────────────────────────────────────────
+
+Q: Tell me about your refund policy.
+A: Our refund policy is designed to be fair and straightforward:
+
+Refund Timeline:
+- Refunds are processed within 3-5 business days after we receive and inspect the returned item.
+- Credit card refunds may take an additional 5-10 business days to appear on your statement.
+- PayPal refunds are processed within 1-2 business days.
+- Store credit is issued instantly upon return approval.
+
+Refund Methods:
+- Original payment method: Full refund to the card, PayPal, or payment method used for the purchase.
+- Store credit: Available as an alternative — store credit never expires and can be used on any purchase.
+- Gift returns: Refunded as store credit sent to the gift recipient.
+
+Partial Refunds:
+- Items returned after 30 days but within 60 days may receive a partial refund (80% of purchase price).
+- Items with signs of use or missing packaging may receive a partial refund (70-90% depending on condition).
+- Shipping costs are non-refundable unless the return is due to our error (wrong item, defective product).
+
+Damaged or Defective Items:
+- Contact us within 48 hours of delivery for fastest resolution.
+- We will send a replacement immediately at no cost.
+- If a replacement is not available, you will receive a full refund including original shipping costs.
+- No need to return damaged items under $25 in value.
+
+────────────────────────────────────────
+4. ORDER TRACKING
+────────────────────────────────────────
+
+Q: How do I track my order?
+A: There are several ways to track your ACME Store order:
+
+Online Tracking:
+  1. Visit acmestore.com/track
+  2. Enter your order number (found in your confirmation email) and email address.
+  3. View real-time tracking updates including current location and estimated delivery date.
+
+Via Your Account:
+  1. Log in at acmestore.com/orders
+  2. Click on the order you want to track.
+  3. The tracking information and carrier details are displayed on the order page.
+
+Email & SMS Notifications:
+  - You will automatically receive email updates at these stages:
+    * Order confirmed
+    * Order shipped (includes tracking number)
+    * Out for delivery
+    * Delivered
+  - Opt in to SMS notifications at checkout for real-time text updates.
+
+ACME Mobile App:
+  - Download the ACME Store app (iOS/Android) for push notifications.
+  - View order status, tracking map, and delivery photos.
+  - Chat with support directly from the app.
+
+Tracking Issues:
+  - Tracking may take 24 hours to update after shipment.
+  - If tracking shows "delivered" but you haven't received your package:
+    * Check with neighbors and building management.
+    * Look for a delivery photo in your tracking details.
+    * Wait 24 hours as packages sometimes show delivered early.
+    * Contact us if the package is still missing after 48 hours — we will file a claim and send a replacement or refund.
+
+────────────────────────────────────────
+5. ACCOUNT & PAYMENTS
+────────────────────────────────────────
+
+Accepted Payment Methods:
+- Visa, Mastercard, American Express, Discover
+- PayPal and PayPal Pay Later (4 interest-free payments)
+- Apple Pay and Google Pay
+- ACME Store Gift Cards
+- Affirm financing (for orders over $100, 0% APR for 3-12 months)
+
+Account Security:
+- Two-factor authentication (2FA) is available and recommended.
+- Password must be at least 12 characters with a mix of letters, numbers, and symbols.
+- We never store full credit card numbers — all payments are processed securely via Stripe.
+
+────────────────────────────────────────
+6. CONTACT US
+────────────────────────────────────────
+
+Customer Support Hours:
+- Live Chat: 24/7
+- Phone: 1-800-ACME-HELP (Mon-Fri 8 AM - 10 PM EST, Sat-Sun 9 AM - 6 PM EST)
+- Email: support@acmestore.com (response within 4 hours during business hours)
+- Social Media: @ACMEStore on Twitter/X and Instagram
+
+For urgent issues (missing packages, unauthorized charges, account security):
+- Call our priority line: 1-800-ACME-911 (available 24/7)
+- Or use the "Urgent" tag in live chat for immediate escalation.
+
+========================================
+  Thank you for shopping with ACME Store!
+========================================
